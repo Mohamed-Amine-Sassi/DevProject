@@ -1,0 +1,29 @@
+server:
+  port: 8091
+spring:
+  application:
+    name: vente-service
+  datasource:
+    url: jdbc:postgresql://localhost:5433/vente_db
+    username: marketplace
+    password: marketplace_dev
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: vente-service
+      auto-offset-reset: earliest
+eureka:
+  client:
+    registry-fetch-interval-seconds: 5
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    hostname: localhost
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+vente:
+  commission: 10   # part de la marketplace sur chaque vente, en %

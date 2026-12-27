@@ -1,0 +1,9 @@
+target/
+.idea/
+*.iml
+.vscode/
+logs/
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo

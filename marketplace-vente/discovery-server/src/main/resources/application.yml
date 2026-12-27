@@ -1,0 +1,12 @@
+server:
+  port: 8761
+spring:
+  application:
+    name: discovery-server
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+  server:
+    # Registre lu sans cache intermédiaire : un service démarré est visible immédiatement (développement).
+    use-read-only-response-cache: false

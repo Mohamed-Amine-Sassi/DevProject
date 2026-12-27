@@ -1,0 +1,27 @@
+server:
+  port: 8092
+spring:
+  application:
+    name: catalogue-service
+  datasource:
+    url: jdbc:postgresql://localhost:5433/catalogue_db
+    username: marketplace
+    password: marketplace_dev
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: catalogue-service
+      auto-offset-reset: earliest
+eureka:
+  client:
+    registry-fetch-interval-seconds: 5
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    hostname: localhost
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
